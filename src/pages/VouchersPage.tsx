@@ -106,7 +106,7 @@ export function VouchersPage({ hasBanner }: VouchersPageProps) {
           <BotanicalSprig width={150} />
         </div>
         <p className="page-lead">
-          Personalise your certificate below and send your order directly to Helen. Once she receives your bank
+          Give a tattoo with Helen in Reading, Berkshire. Personalise your certificate below and send your order directly to Helen. Once she receives your bank
           transfer or cash payment and confirms it at Studio Desk, your unique printable QR voucher unlocks for a
           full 6 months.
         </p>

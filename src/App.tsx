@@ -7,6 +7,11 @@ import { SeasonalEffectsCanvas } from './components/SeasonalEffectsCanvas';
 import type { SeasonId } from './data/seasons';
 import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
+import { LocalPage } from './pages/LocalPage';
+import { LOCAL_PAGES } from './data/localPages';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { FINE_LINE_PATH, WOMEN_PATH } from './seo/routes';
+import { useRouteMeta } from './seo/useRouteMeta';
 import { LegalPage } from './pages/LegalPage';
 import { PassportPage } from './pages/PassportPage';
 import { StudioDeskPage } from './pages/StudioDeskPage';
@@ -31,7 +36,8 @@ function ScrollToTop() {
   return null;
 }
 
-function AppShell() {
+export function AppShell() {
+  useRouteMeta(useLocation().pathname);
   const [awayEnabled, setAwayEnabled] = useState(false);
   const [awayMessage, setAwayMessage] = useState('');
   const [studioSeason, setStudioSeason] = useState<SeasonId>('winter');
@@ -115,6 +121,14 @@ function AppShell() {
             />
           }
         />
+        {LOCAL_PAGES.map((content) => (
+          <Route
+            key={content.path}
+            path={content.path}
+            element={<LocalPage content={content} hasBanner={showBanner} onOpenEnquiry={openEnquiry} />}
+          />
+        ))}
+        <Route path="*" element={<NotFoundPage hasBanner={showBanner} />} />
         <Route path="/legal" element={<LegalPage hasBanner={showBanner} />} />
         <Route
           path="/studio"
@@ -135,8 +149,16 @@ function AppShell() {
           by Helen
         </span>
         <span style={{ margin: '0 10px', opacity: 0.45 }}>·</span>
-        <span>Fine-Line, Botanical &amp; Keepsake Tattoo Atelier ♡</span>
+        <span>Fine Line &amp; Botanical Tattoos in Reading, Berkshire ♡</span>
         <span style={{ margin: '0 10px', opacity: 0.45 }}>·</span>
+        <Link to={FINE_LINE_PATH} className="footer-legal-link">
+          Fine Line Tattoos
+        </Link>
+        <span style={{ margin: '0 8px', opacity: 0.35 }}>|</span>
+        <Link to={WOMEN_PATH} className="footer-legal-link">
+          Tattoos for Women
+        </Link>
+        <span style={{ margin: '0 8px', opacity: 0.35 }}>|</span>
         <Link to="/legal#vouchers" className="footer-legal-link">
           Voucher Terms
         </Link>

@@ -55,8 +55,8 @@ export function GalleryPage({ hasBanner, onOpenEnquiry }: GalleryPageProps) {
           <BotanicalSprig width={150} />
         </div>
         <p className="page-lead">
-          Explore {ALL_TATTOOS.length} bespoke fine-line, botanical, memorial, ornamental, and playful pieces — filter
-          by placement or style and tap any photo to inspect up close.
+          Explore {ALL_TATTOOS.length} bespoke fine-line, botanical, memorial, ornamental, and playful pieces
+          tattooed by Helen in Reading, Berkshire. Filter by placement or style and tap any photo to inspect up close.
         </p>
       </header>
 
