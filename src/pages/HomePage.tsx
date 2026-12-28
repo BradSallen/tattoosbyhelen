@@ -7,6 +7,7 @@ import type { SeasonId } from '../data/seasons';
 import { BotanicalSprig } from '../components/BotanicalMotifs';
 import { TattooJourneyCanvas } from '../components/TattooJourneyCanvas';
 import { TattooLightbox } from '../components/TattooLightbox';
+import { FINE_LINE_PATH, WOMEN_PATH } from '../seo/routes';
 import type { ExploreViewPreset } from '../three/GalleryScene';
 import type { EnquiryPrefill } from '../components/EnquiryDrawer';
 
@@ -192,7 +193,7 @@ export function HomePage({ onOpenEnquiry, season }: HomePageProps) {
         >
           <div className="hero-panel">
             <div>
-              <span className="eyebrow">Bespoke Fine-Line &amp; Botanical Tattoo Atelier</span>
+              <span className="eyebrow">Fine Line &amp; Botanical Tattoos · Reading, Berkshire</span>
               <h1 className="hero-title">
                 Tattoos
                 <span className="hero-script">by Helen</span>
@@ -201,6 +202,7 @@ export function HomePage({ onOpenEnquiry, season }: HomePageProps) {
                 <BotanicalSprig width={144} />
               </div>
               <p className="hero-subtitle">
+                Helen creates delicate, one-of-a-kind tattoos in one-to-one appointments in Reading.{' '}
                 Scroll slowly to turn the studio figure and explore each placement marker — from delicate wrist script
                 to ornamental spine dotwork.
               </p>
@@ -417,7 +419,15 @@ export function HomePage({ onOpenEnquiry, season }: HomePageProps) {
               <BotanicalSprig width={150} />
             </div>
             <p className="muted" style={{ maxWidth: 460, margin: '0 auto 24px', lineHeight: 1.7, fontSize: '0.95rem' }}>
-              Treat someone special with a printable single-use gift voucher, track every piece in your personal Ink
+              See more of Helen’s{' '}
+              <Link to={FINE_LINE_PATH} className="footer-legal-link">
+                fine line tattoos in Reading
+              </Link>{' '}
+              or browse{' '}
+              <Link to={WOMEN_PATH} className="footer-legal-link">
+                tattoo ideas for women
+              </Link>
+              . You can also treat someone special with a printable single-use gift voucher, track every piece in your personal Ink
               Passport, or send Helen your placement idea for a calm one-to-one studio appointment. ♡
             </p>
             <div className="hero-actions">

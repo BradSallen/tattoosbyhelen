@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { BotanicalSprig } from './BotanicalMotifs';
 import { addSixMonths, formatGbp, formatUkDate } from '../types';
 
@@ -43,7 +44,11 @@ export function VoucherCertificate({
         : status === 'void'
           ? 'Voided'
           : 'Expired';
-  const defaultExpiry = () => formatUkDate(addSixMonths(new Date()).toISOString());
+  // Set in the browser, so the page built in advance never shows its build date.
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => setNow(new Date()), []);
+  const today = formatUkDate(now?.toISOString());
+  const defaultExpiry = formatUkDate(now && addSixMonths(now).toISOString());
 
   return (
     <div className="voucher-certificate">
@@ -141,15 +146,15 @@ export function VoucherCertificate({
             <div className="tiny-muted" style={{ fontSize: '0.73rem', marginTop: 6 }}>
               {status === 'pending_payment' ? (
                 <>
-                  Ordered: {createdAt ? formatUkDate(createdAt) : formatUkDate(new Date().toISOString())}
+                  Ordered: {createdAt ? formatUkDate(createdAt) : today}
                   {' · '}
                   Valid 6 months once payment is confirmed
                 </>
               ) : (
                 <>
-                  Issued: {createdAt ? formatUkDate(createdAt) : formatUkDate(new Date().toISOString())}
+                  Issued: {createdAt ? formatUkDate(createdAt) : today}
                   {' · '}
-                  Valid until: {expiresAt ? formatUkDate(expiresAt) : defaultExpiry()}
+                  Valid until: {expiresAt ? formatUkDate(expiresAt) : defaultExpiry}
                 </>
               )}
             </div>

@@ -1,0 +1,7 @@
+# Everyone is welcome, including AI assistants and AI search crawlers.
+# Private pages carry a noindex tag instead of being blocked here, so crawlers can see it.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://tattoosbyhelen.co.uk/sitemap.xml

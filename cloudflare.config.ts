@@ -10,7 +10,7 @@ export default defineConfig({
     domains: ['tattoosbyhelen.co.uk', 'www.tattoosbyhelen.co.uk'],
     workersDev: true,
     assets: {
-      notFoundHandling: 'single-page-application',
+      notFoundHandling: '404-page',
       runWorkerFirst: ['/api/*'],
     },
     observability: {
