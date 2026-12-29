@@ -204,6 +204,11 @@ export function LegalPage({ hasBanner }: LegalPageProps) {
               milestone emails can be turned off anytime inside your Ink Passport Studio Preferences.
             </li>
             <li>
+              <strong>Website statistics:</strong> We use Cloudflare Web Analytics to see how many people visit the
+              website, which pages they view, which site or app sent them here, their country, and their type of device
+              and browser. It sets no cookies for this, and we do not use it to identify you.
+            </li>
+            <li>
               <strong>Your rights:</strong> We never sell or rent your personal details. Under UK GDPR you may ask to
               access, correct, or delete your personal data (except minimal financial/redemption records required for
               tax or fraud-prevention obligations).
